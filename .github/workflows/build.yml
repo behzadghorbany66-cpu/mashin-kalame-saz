@@ -1,37 +1,61 @@
-name: Build Android APK
+
+name: Extract Game Project Version 5
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  build:
+  extract:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+      - name: Extract Version 5 ZIP
+        run: |
+          set -euo pipefail
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
+          ZIP_FILE="mashin-kalame-saz-v5.zip"
 
-      - name: Build APK
-        run: gradle assembleDebug
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ERROR: Version 5 ZIP file not found!"
+            exit 1
+          fi
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: mashin-kalame-saz-apk
-          path: app/build/outputs/apk/debug/*.apk
+          mkdir -p extracted
+          unzip -o "$ZIP_FILE" -d extracted
+
+          FIRST_ITEM="$(find extracted -mindepth 1 -maxdepth 1 | head -1)"
+
+          if [ -z "$FIRST_ITEM" ]; then
+            echo "ERROR: ZIP file is empty!"
+            exit 1
+          fi
+
+          if [ "$(find extracted -mindepth 1 -maxdepth 1 | wc -l)" -eq 1 ] && [ -d "$FIRST_ITEM" ]; then
+            cp -a "$FIRST_ITEM"/. .
+          else
+            cp -a extracted/. .
+          fi
+
+          rm -rf extracted
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          git reset -- .github/workflows
+
+          if git diff --cached --quiet; then
+            echo "No project changes detected."
+          else
+            git commit -m "Extract game project version 5"
+            git push
+          fi
+
+      - name: Extraction completed
+        run: echo "Version 5 extraction completed successfully."
