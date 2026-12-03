@@ -16,14 +16,19 @@ jobs:
         run: |
           mkdir extracted
           unzip -o mashin-kalame-saz-source-v2.zip -d extracted
+
           if [ "$(find extracted -mindepth 1 -maxdepth 1 | wc -l)" -eq 1 ] && [ -d "$(find extracted -mindepth 1 -maxdepth 1 -type d | head -1)" ]; then
             cp -a extracted/*/. .
           else
             cp -a extracted/. .
           fi
+
           rm -rf extracted
+          rm -f .github/workflows/build.yml
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
+          git add -A -- .
+          git reset -- .github/workflows
           git commit -m "Extract game project files" || echo "Nothing to commit"
           git push
