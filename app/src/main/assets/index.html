@@ -2,137 +2,70 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#65d9ff"><title>ماشین کلمه‌ساز</title>
+<title>ماشین کلمه‌ساز</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial;background:linear-gradient(#72dcff,#e9fbff);color:#16345a;overflow:hidden;touch-action:manipulation}
-header{height:10vh;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;font-size:clamp(14px,2.7vw,24px);font-weight:bold;gap:8px}
-.pill{background:#fff;border-radius:22px;padding:8px 14px;box-shadow:0 4px 0 #c4e6f4;white-space:nowrap}
-main{height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:0 3vw}
-h1{font-size:clamp(22px,4.8vw,42px);margin:0;text-align:center;text-shadow:0 2px #fff}
-#hint{font-size:clamp(16px,3vw,25px);text-align:center;min-height:1.5em;font-weight:bold}
-#road{height:30vh;width:96vw;max-width:900px;background:#536273;border-radius:28px;position:relative;overflow:hidden;border:7px solid #fff;box-shadow:0 7px 0 #c5e7f5}
-#road:before{content:"";position:absolute;top:56%;height:7px;width:100%;background:repeating-linear-gradient(90deg,#fff 0 45px,transparent 45px 82px)}
-#car{position:absolute;bottom:2px;left:2%;font-size:clamp(48px,9vw,85px);z-index:3;transition:left .45s ease}
-.tiles{position:absolute;inset:8% 3% auto 3%;display:flex;justify-content:space-around;gap:8px;z-index:4}
-.tile{border:4px solid white;border-radius:20px;background:#ffe68a;color:#17345a;font-size:clamp(30px,6vw,58px);font-weight:bold;padding:7px 17px;box-shadow:0 5px #dcae35;min-width:65px}
-.tile:active{transform:translateY(4px);box-shadow:0 1px #dcae35}
-.controls{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
-button{border:0;border-radius:20px;background:#ffb52e;color:#543300;font-size:clamp(15px,2.5vw,22px);font-weight:bold;padding:11px 18px;box-shadow:0 5px #d88914}
-button:active{transform:translateY(4px);box-shadow:0 1px #d88914}
-button.secondary{background:#fff;box-shadow:0 5px #c5e7f5;color:#16405f}
-.panel{display:none;position:absolute;z-index:10;inset:8vh 4vw 8vh;background:#fff;border:5px solid #c8efff;border-radius:28px;box-shadow:0 10px 30px #24516a55;text-align:center;padding:18px;overflow:auto}
-.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:15px 0}
-.choice{font-size:clamp(32px,6vw,52px);background:#e8f7ff;border:3px solid #9edcf4;border-radius:18px;padding:10px 20px;box-shadow:none;color:#16405f}
-.word{font-size:clamp(40px,8vw,70px);color:#0a8a62;letter-spacing:4px;min-height:1.3em;font-weight:bold}
-#bottom{height:8vh;display:flex;justify-content:center;align-items:center;font-size:clamp(12px,2vw,17px);text-align:center;padding:0 8px}
-#progress{height:9px;width:85vw;max-width:700px;background:#fff;border-radius:20px;overflow:hidden}
-#bar{height:100%;width:0;background:#28b879;transition:width .3s}
-#feedback{font-size:clamp(17px,3vw,27px);font-weight:bold;min-height:1.4em;text-align:center}
-@media(max-height:500px){header{height:12vh}main{height:78vh}#road{height:27vh}.panel{inset:4vh 4vw}}
+:root{--navy:#17324d;--yellow:#ffd166;--coral:#ef476f;--blue:#118ab2;--green:#06d6a0}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(#8ee3ff,#e9fbff 62%,#8bd17c 63%,#54a85b);color:var(--navy);overflow:hidden}
+button{border:0;border-radius:18px;padding:12px 20px;font-size:clamp(16px,2.4vw,24px);font-weight:bold;background:var(--yellow);color:#17324d;box-shadow:0 5px 0 #d99d2b;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #d99d2b}
+#app{height:100dvh;display:flex;flex-direction:column;padding:10px 16px;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:clamp(15px,2vw,22px);font-weight:bold}
+.pill{background:#ffffffd9;border-radius:20px;padding:8px 15px;box-shadow:0 3px 0 #c6e8ed}
+h1{font-size:clamp(23px,4vw,42px);margin:2px;text-shadow:0 2px #fff}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0}
+.panel{background:#ffffffdf;border:4px solid white;border-radius:28px;padding:14px 20px;box-shadow:0 8px 0 #6db8c6;text-align:center;width:min(900px,96%)}
+.big{font-size:clamp(48px,10vw,100px);font-weight:900;color:#ef476f;text-shadow:0 4px white}
+.small{font-size:clamp(16px,2.5vw,25px)}
+.row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+.road{position:relative;width:100%;height:34%;min-height:125px;background:#485568;border-top:8px solid #fff;border-bottom:8px solid #fff;border-radius:18px;overflow:hidden}
+.road:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:6px dashed #fff;animation:road 1s linear infinite}
+@keyframes road{to{transform:translateX(-90px)}}
+.car{position:absolute;z-index:3;bottom:2px;left:12%;font-size:clamp(60px,10vw,105px);filter:drop-shadow(0 6px 2px #26384a);animation:bounce .5s ease-in-out infinite alternate}
+@keyframes bounce{to{transform:translateY(-7px) rotate(-2deg)}}
+.letter{position:absolute;z-index:2;top:10%;font-size:clamp(36px,6vw,65px);font-weight:bold;color:#17324d;background:#ffd166;border:5px solid white;border-radius:22px;padding:4px 17px;box-shadow:0 6px 0 #c88d24;animation:float 1.1s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-12px) rotate(5deg)}}
+.options button{min-width:90px;font-size:clamp(27px,4vw,42px);background:#fff;border:4px solid #8bd3dd;box-shadow:0 5px 0 #67aeb8}
+.options button.correct{background:#b8f7d8;border-color:#06a66d}.options button.wrong{background:#ffd1d8;border-color:#ef476f;animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{font-size:clamp(18px,2.8vw,28px);font-weight:bold;min-height:32px}
+.wordslot{min-width:70px;min-height:72px;background:#fff;border:4px dashed #7ab9c5;border-radius:18px;font-size:42px;padding:4px}
+.letterpick{background:#fff;border:4px solid #8bd3dd;border-radius:18px;font-size:40px;padding:5px 17px;box-shadow:0 5px 0 #67aeb8}
+.spark{position:absolute;pointer-events:none;z-index:9;font-size:25px;animation:pop .8s forwards}
+@keyframes pop{to{transform:translateY(-90px) scale(.2) rotate(160deg);opacity:0}}
+footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+@media(max-height:500px){#app{padding:5px 12px;gap:3px}.panel{padding:7px}.road{min-height:95px}.car{font-size:60px}}
 </style></head>
-<body>
-<header><span class="pill">🚗 ماشین کلمه‌ساز</span><span class="pill" id="score">⭐ ۰</span><span class="pill" id="stage">مرحله ۱</span></header>
-<main>
-<h1 id="title">سلام قهرمان! آماده‌ای؟</h1>
-<div id="hint">حرفی را که می‌شنوی پیدا کن و روی آن بزن.</div>
-<div id="progress"><div id="bar"></div></div>
-<div id="road"><div class="tiles" id="tiles"></div><div id="car">🚙</div></div>
-<div id="feedback">برای شروع، دکمه شروع را بزن.</div>
-<div class="controls">
-<button onclick="startRound()">شروع بازی ▶</button>
-<button class="secondary" onclick="repeatPrompt()">🔊 دوباره بشنو</button>
-<button class="secondary" onclick="openBlend()">🧩 کلمه‌سازی</button>
+<body><div id="app">
+<div class="top"><div class="pill">⭐ امتیاز: <span id="score">۰</span></div><div class="pill">مرحله <span id="level">۱</span></div><div class="pill">🚗 ماشین کلمه‌ساز</div></div>
+<section id="home" class="center"><h1>🚗 ماشین کلمه‌ساز</h1><div class="panel"><div class="big">الفبا رو بازی کن!</div><p class="small">حرف‌ها رو پیدا کن، صداشون رو بشنو و کلمه بساز.</p><div class="row"><button onclick="startLetter()">🎮 شروع بازی حروف</button><button onclick="startWord()">🧩 کلمه‌سازی</button></div></div><p class="small">🔊 برای شنیدن صدا، دکمه بلندگو را بزن.</p></section>
+<section id="letterGame" class="center hidden"><div class="panel"><h1 id="prompt">کدام حرف را پیدا می‌کنی؟</h1><div class="small">به صدای حرف گوش کن و همان را انتخاب کن.</div><div class="row"><button onclick="repeatPrompt()">🔊 دوباره بگو</button></div></div><div class="road" id="road"><div class="car">🚙</div><div id="target" class="letter">ب</div></div><div class="row options" id="choices"></div><div id="letterFeedback" class="feedback"></div></section>
+<section id="wordGame" class="center hidden"><div class="panel"><h1>🧩 حروف را کنار هم بگذار</h1><div class="small" id="wordHint">برای ساختن کلمه، حروف را به ترتیب انتخاب کن.</div><div class="big" id="picture">🐟</div><div class="row" id="slots"></div><div class="row" id="letters"></div><div class="feedback" id="wordFeedback"></div></div><div class="row"><button onclick="speakCurrentWord()">🔊 شنیدن کلمه</button><button onclick="nextWord()">کلمه بعدی ➜</button></div></section>
+<footer><button onclick="goHome()">🏠 خانه</button><button onclick="soundToggle()" id="soundBtn">🔊 صدا روشن</button></footer>
 </div>
-</main><div id="bottom">هر جواب درست یک ستاره دارد 🌟</div>
-
-<section class="panel" id="blendPanel">
-<h1>🧩 حروف را به هم بچسبان!</h1>
-<div id="blendPrompt" style="font-size:clamp(18px,3vw,25px);margin:12px">دو حرف را به ترتیب انتخاب کن.</div>
-<div class="choices" id="blendChoices"></div>
-<div class="word" id="builtWord">؟</div>
-<div id="blendFeedback" style="font-size:20px;min-height:1.5em"></div>
-<div class="controls"><button onclick="checkWord()">بررسی کن</button><button class="secondary" onclick="nextWord()">کلمه بعدی</button><button class="secondary" onclick="closeBlend()">بازگشت</button></div>
-</section>
-
-<section class="panel" id="wordPanel">
-<h1>🌈 این کلمه چیست؟</h1>
-<div id="picture" style="font-size:clamp(55px,12vw,100px);margin:10px">🐟</div>
-<div class="word" id="shownWord"></div>
-<div class="choices" id="wordChoices"></div>
-<div id="wordFeedback" style="font-size:20px;min-height:1.5em"></div>
-<button onclick="closeWordPanel()">ادامه بازی</button>
-</section>
-
 <script>
-const letters=['ا','ب','پ','ت','د','ر','س','م','ن','ک','ل','ف','گ','ش','ز','و'];
-const blends=[
- {a:'ب',b:'ا',word:'با',sound:'با'}, {a:'م',b:'ا',word:'ما',sound:'ما'},
- {a:'ن',b:'ا',word:'نا',sound:'نا'}, {a:'د',b:'ر',word:'در',sound:'دَر'},
- {a:'ب',b:'س',word:'بس',sound:'بَس'}, {a:'س',b:'ا',word:'سا',sound:'سا'},
- {a:'م',b:'ن',word:'من',sound:'مَن'}, {a:'ت',b:'ا',word:'تا',sound:'تا'}
-];
-const pictureWords=[
- {word:'سیب',emoji:'🍎',opts:['سیب','ماه','نان']},
- {word:'ماه',emoji:'🌙',opts:['باران','ماه','آب']},
- {word:'نان',emoji:'🍞',opts:['نان','اسب','گل']},
- {word:'گل',emoji:'🌷',opts:['درخت','سیب','گل']},
- {word:'آب',emoji:'💧',opts:['آب','ماه','کتاب']},
- {word:'اسب',emoji:'🐎',opts:['نان','اسب','باد']}
-];
-let score=Number(localStorage.getItem('mk_score')||0), round=0, target='', active=false, correct=0, blendIndex=0, picked=[], currentBlend=null, wordIndex=0;
-const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-const el=id=>document.getElementById(id);
-function updateScore(){el('score').textContent='⭐ '+fa(score);localStorage.setItem('mk_score',String(score));}
-function say(t){try{if(window.Android&&Android.speak){Android.speak(t);return;}if(window.speechSynthesis){let u=new SpeechSynthesisUtterance(t);u.lang='fa-IR';u.rate=.78;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
-function repeatPrompt(){if(target)say('حرف '+target+' را پیدا کن');else say('دوست داری کلمه بسازی؟');}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function startRound(){
- el('blendPanel').style.display='none';el('wordPanel').style.display='none';active=true;round++;
- target=letters[(round*5+2)%letters.length];
- let distractors=shuffle(letters.filter(x=>x!==target)).slice(0,2);
- let options=shuffle([target,...distractors]);
- el('title').textContent='حرف '+target+' را پیدا کن!';
- el('hint').textContent='گوش کن؛ بعد ماشین را به حرف درست برسان.';
- el('stage').textContent='مرحله '+fa(Math.floor((round-1)/5)+1);
- el('bar').style.width=((round%5||5)*20)+'%';
- el('tiles').innerHTML=options.map((x,i)=>'<button class="tile" onclick="chooseLetter(\''+x+'\',this)">'+x+'</button>').join('');
- el('car').style.left='2%';el('feedback').textContent='🔊 به صدای حرف گوش کن.';
- say('حرف '+target+' را پیدا کن');
-}
-function chooseLetter(letter,button){
- if(!active)return;active=false;
- const idx=[...el('tiles').children].indexOf(button);
- el('car').style.left=(8+idx*30)+'%';
- if(letter===target){score+=10;correct++;el('feedback').textContent='آفرین! این حرف '+target+' است. ⭐';say('آفرین! حرف '+target);updateScore();setTimeout(()=>{if(correct%5===0)openWordPanel();else startRound()},1300);}
- else{el('feedback').textContent='اشکالی ندارد؛ دوباره گوش کن و تلاش کن. 💪';say('این حرف '+letter+' است. دوباره تلاش کن');setTimeout(()=>{active=true;say('حرف '+target+' را پیدا کن');},1000);}
-}
-function openBlend(){
- active=false;el('wordPanel').style.display='none';el('blendPanel').style.display='block';loadBlend();
-}
-function loadBlend(){
- currentBlend=blends[blendIndex%blends.length];picked=[];
- el('builtWord').textContent='؟';el('blendFeedback').textContent='';
- el('blendPrompt').textContent='اول حرف اول، بعد حرف دوم را انتخاب کن.';
- el('blendChoices').innerHTML=[currentBlend.a,currentBlend.b].map((x,i)=>'<button class="choice" onclick="pickBlend('+i+')">'+x+'</button>').join('');
- say('این دو حرف را به هم بچسبان: '+currentBlend.a+' و '+currentBlend.b);
-}
-function pickBlend(i){if(picked.length>=2)return;let ch=i===0?currentBlend.a:currentBlend.b;picked.push(ch);el('builtWord').textContent=picked.join('');say(ch);}
-function checkWord(){
- if(picked.length!==2){el('blendFeedback').textContent='هر دو حرف را انتخاب کن.';say('هر دو حرف را انتخاب کن');return;}
- if(picked[0]===currentBlend.a&&picked[1]===currentBlend.b){
-  el('builtWord').textContent=currentBlend.word;el('blendFeedback').textContent='درست است! '+currentBlend.sound+' 🌟';score+=20;updateScore();say('آفرین! '+currentBlend.sound);
- }else{el('blendFeedback').textContent='ترتیب حروف را دوباره امتحان کن.';say('دوباره امتحان کن');}
-}
-function nextWord(){blendIndex++;loadBlend();}
-function closeBlend(){el('blendPanel').style.display='none';startRound();}
-function openWordPanel(){
- active=false;let item=pictureWords[wordIndex%pictureWords.length];wordIndex++;
- el('wordPanel').style.display='block';el('picture').textContent=item.emoji;el('shownWord').textContent='؟';el('wordFeedback').textContent='';
- el('wordChoices').innerHTML=shuffle(item.opts).map(x=>'<button class="choice" onclick="chooseWord(\''+x+'\')">'+x+'</button>').join('');
- say('به تصویر نگاه کن. اسم آن را پیدا کن.');
- window.currentPictureWord=item.word;
-}
-function chooseWord(w){if(w===window.currentPictureWord){el('shownWord').textContent=w;el('wordFeedback').textContent='آفرین! درست گفتی!';score+=15;updateScore();say(w); }else{el('wordFeedback').textContent='یک بار دیگر فکر کن.';say('دوباره تلاش کن');}}
-function closeWordPanel(){el('wordPanel').style.display='none';startRound();}
+const alphabet=['ا','ب','پ','ت','ج','چ','د','ر','ز','س','ش','ف','ک','گ','ل','م','ن','و','ه','ی'];
+const sounds={'ا':'آ','ب':'بِ','پ':'پِ','ت':'تِ','ج':'جِ','چ':'چِ','د':'دِ','ر':'رِ','ز':'زِ','س':'سِ','ش':'شِ','ف':'فِ','ک':'کِ','گ':'گِ','ل':'لِ','م':'مِ','ن':'نِ','و':'وِ','ه':'هِ','ی':'یِ'};
+const words=[{w:'بابا',parts:['با','با'],emoji:'👨',hint:'بابا'},{w:'نان',parts:['ن','ا','ن'],emoji:'🍞',hint:'نان'},{w:'سیب',parts:['س','ی','ب'],emoji:'🍎',hint:'سیب'},{w:'ماهی',parts:['م','ا','ه','ی'],emoji:'🐟',hint:'ماهی'},{w:'در',parts:['د','ر'],emoji:'🚪',hint:'در'},{w:'باد',parts:['ب','ا','د'],emoji:'💨',hint:'باد'}];
+let score=Number(localStorage.getItem('mk_score')||0),level=1,targetLetter='ب',soundOn=true,wordIndex=0,chosen=[],currentScreen='home';
+const $=id=>document.getElementById(id);
+function digits(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function updateScore(){ $('score').textContent=digits(score);$('level').textContent=digits(level);localStorage.setItem('mk_score',score)}
+function show(id){['home','letterGame','wordGame'].forEach(x=>$(x).classList.toggle('hidden',x!==id));currentScreen=id}
+function speak(t){if(!soundOn)return;try{if(window.AndroidVoice){AndroidVoice.speak(t);return}}catch(e){}if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='fa-IR';u.rate=.78;speechSynthesis.speak(u)}}
+let audioCtx;
+function beep(freq=660,duration=.12,type='sine'){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+function soundToggle(){soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 صدا روشن':'🔇 صدا خاموش';if(soundOn){beep(880);speak('صدا روشن شد')}}
+function goHome(){show('home')}
+function startLetter(){show('letterGame');newLetter()}
+function repeatPrompt(){speak('حرف '+sounds[targetLetter]+' را پیدا کن');beep(520)}
+function newLetter(){targetLetter=alphabet[Math.floor(Math.random()*alphabet.length)];$('target').textContent=targetLetter;$('letterFeedback').textContent='';$('prompt').textContent='حرف '+targetLetter+' را پیدا کن!';let opts=[targetLetter];while(opts.length<3){let x=alphabet[Math.floor(Math.random()*alphabet.length)];if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);$('choices').innerHTML='';opts.forEach(x=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>checkLetter(x,b);$('choices').appendChild(b)});setTimeout(repeatPrompt,250)}
+function checkLetter(x,b){if(x===targetLetter){b.classList.add('correct');$('letterFeedback').textContent='آفرین! ماشین حرف را پیدا کرد! 🎉';score+=10;level=Math.floor(score/50)+1;updateScore();beep(880,.12);setTimeout(()=>beep(1100,.18),130);speak('آفرین! حرف '+sounds[x]);celebrate();$('car')?.classList.add('drive');setTimeout(newLetter,1250)}else{b.classList.add('wrong');$('letterFeedback').textContent='یک بار دیگر امتحان کن 😊';beep(180,.18,'triangle');speak('دوباره تلاش کن')}}
+function celebrate(){for(let i=0;i<9;i++){let s=document.createElement('span');s.className='spark';s.textContent=['⭐','✨','🎈','💛'][i%4];s.style.left=(20+Math.random()*60)+'%';s.style.top='45%';$('app').appendChild(s);setTimeout(()=>s.remove(),850)}}
+function startWord(){show('wordGame');renderWord()}
+function renderWord(){let item=words[wordIndex%words.length];chosen=[];$('picture').textContent=item.emoji;$('wordHint').textContent='تصویر را ببین و حروف «'+item.w+'» را به ترتیب بچین.';$('slots').innerHTML='';for(let i=0;i<item.w.length;i++){let s=document.createElement('div');s.className='wordslot';s.textContent='؟';$('slots').appendChild(s)}let opts=[...item.w];let extras=['م','ر','ب','س','ا','ن'];while(opts.length<item.w.length+2){let e=extras[Math.floor(Math.random()*extras.length)];if(opts.filter(z=>z===e).length<item.w.length)opts.push(e)}opts.sort(()=>Math.random()-.5);$('letters').innerHTML='';opts.forEach(ch=>{let b=document.createElement('button');b.className='letterpick';b.textContent=ch;b.onclick=()=>pickLetter(ch,b);$('letters').appendChild(b)});$('wordFeedback').textContent='';}
+function pickLetter(ch,b){let item=words[wordIndex%words.length];if(chosen.length>=item.w.length)return;chosen.push(ch);$('slots').children[chosen.length-1].textContent=ch;b.disabled=true;b.style.opacity=.4;if(ch===item.w[chosen.length-1]){beep(700)}else{beep(230,.15,'triangle')}if(chosen.length===item.w.length){let formed=chosen.join('');if(formed===item.w){$('wordFeedback').textContent='آفرین! کلمه درست شد! 🏆';score+=20;level=Math.floor(score/50)+1;updateScore();celebrate();speak(item.hint+'! آفرین!')}else{$('wordFeedback').textContent='نزدیک بود! دوباره کلمه را بساز.';speak('دوباره امتحان کن')}}}
+function speakCurrentWord(){let item=words[wordIndex%words.length];speak(item.hint);beep(600)}
+function nextWord(){wordIndex++;renderWord()}
 updateScore();
 </script></body></html>

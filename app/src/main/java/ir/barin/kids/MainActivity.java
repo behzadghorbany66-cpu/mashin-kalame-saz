@@ -1,29 +1,52 @@
 package ir.barin.kids;
+
 import android.app.Activity;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
-import android.webkit.JavascriptInterface;
-import android.webkit.WebChromeClient;
-import android.webkit.WebSettings;
 import android.webkit.WebView;
-import android.view.View;
+import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
+import android.speech.tts.TextToSpeech;
 import java.util.Locale;
+
 public class MainActivity extends Activity {
-  private TextToSpeech tts;
-  @Override public void onCreate(Bundle b) {
-    super.onCreate(b);
-    tts = new TextToSpeech(this, status -> { if(status == TextToSpeech.SUCCESS) tts.setLanguage(new Locale("fa","IR")); });
-    getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
-    WebView w = new WebView(this);
-    WebSettings s = w.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
-    w.addJavascriptInterface(new Object() {
-      @JavascriptInterface public void speak(String text) {
-        if (tts != null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "barin-kids-voice");
-      }
-    }, "Android");
-    w.setWebChromeClient(new WebChromeClient());
-    w.loadUrl("file:///android_asset/index.html");
-    setContentView(w);
-  }
-  @Override protected void onDestroy() { if(tts != null) { tts.stop(); tts.shutdown(); } super.onDestroy(); }
+    private WebView web;
+    private TextToSpeech tts;
+    private boolean ttsReady = false;
+
+    @Override public void onCreate(Bundle b) {
+        super.onCreate(b);
+        getWindow().getDecorView().setSystemUiVisibility(
+            5894 | 1024 | 512 | 4096
+        );
+        tts = new TextToSpeech(this, status -> {
+            if (status == TextToSpeech.SUCCESS) {
+                int result = tts.setLanguage(new Locale("fa", "IR"));
+                ttsReady = result != TextToSpeech.LANG_MISSING_DATA &&
+                           result != TextToSpeech.LANG_NOT_SUPPORTED;
+            }
+        });
+        web = new WebView(this);
+        web.setWebViewClient(new WebViewClient());
+        web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setDomStorageEnabled(true);
+        web.addJavascriptInterface(new VoiceBridge(), "AndroidVoice");
+        setContentView(web);
+        web.loadUrl("file:///android_asset/index.html");
+    }
+
+    private class VoiceBridge {
+        @JavascriptInterface public void speak(String text) {
+            runOnUiThread(() -> {
+                if (tts != null && ttsReady)
+                    tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "barin-kids");
+            });
+        }
+        @JavascriptInterface public boolean isPersianVoiceReady() { return ttsReady; }
+    }
+
+    @Override public void onDestroy() {
+        if (tts != null) { tts.stop(); tts.shutdown(); }
+        if (web != null) web.destroy();
+        super.onDestroy();
+    }
 }
