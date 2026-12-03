@@ -1,4 +1,5 @@
-name: Extract Game Project Version 4
+
+name: Extract Game Project Version 5
 
 on:
   workflow_dispatch:
@@ -14,16 +15,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Version 4 ZIP
+      - name: Extract Version 5 ZIP
         run: |
           set -euo pipefail
 
-          ZIP_FILE="mashin-kalame-saz-source-v4.zip"
+          ZIP_FILE="mashin-kalame-saz-v5.zip"
 
-          if [ ! -f "$ZIP_FILE" ]; then
-            echo "ERROR: Version 4 ZIP file not found!"
-            exit 1
-          fi
+          test -f "$ZIP_FILE"
 
           mkdir -p extracted
           unzip -o "$ZIP_FILE" -d extracted
@@ -31,7 +29,7 @@ jobs:
           FIRST_ITEM="$(find extracted -mindepth 1 -maxdepth 1 | head -1)"
 
           if [ -z "$FIRST_ITEM" ]; then
-            echo "ERROR: ZIP file is empty!"
+            echo "ZIP is empty"
             exit 1
           fi
 
@@ -49,12 +47,12 @@ jobs:
           git add -A
           git reset -- .github/workflows
 
-          if git diff --cached --quiet; then
-            echo "No project changes detected."
-          else
-            git commit -m "Extract game project version 4"
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract game project version 5"
             git push
           fi
 
-      - name: Extraction completed
-        run: echo "Version 4 extraction completed successfully."
+      - name: Verify extraction
+        run: |
+          test -f app/build.gradle || test -f app/build.gradle.kts
+          echo "Version 5 project extracted successfully"
