@@ -1,5 +1,4 @@
-
-name: Extract Game Project
+name: Extract Game Project Version 4
 
 on:
   workflow_dispatch:
@@ -10,18 +9,34 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract ZIP
+      - name: Extract Version 4 ZIP
         run: |
-          set -e
-          mkdir -p extracted
-          unzip -o mashin-kalame-saz-source-v3.zip -d extracted
+          set -euo pipefail
 
-          if [ "$(find extracted -mindepth 1 -maxdepth 1 | wc -l)" -eq 1 ] && [ -d "$(find extracted -mindepth 1 -maxdepth 1 -type d | head -1)" ]; then
-            cp -a extracted/*/. .
+          ZIP_FILE="mashin-kalame-saz-source-v4.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ERROR: Version 4 ZIP file not found!"
+            exit 1
+          fi
+
+          mkdir -p extracted
+          unzip -o "$ZIP_FILE" -d extracted
+
+          FIRST_ITEM="$(find extracted -mindepth 1 -maxdepth 1 | head -1)"
+
+          if [ -z "$FIRST_ITEM" ]; then
+            echo "ERROR: ZIP file is empty!"
+            exit 1
+          fi
+
+          if [ "$(find extracted -mindepth 1 -maxdepth 1 | wc -l)" -eq 1 ] && [ -d "$FIRST_ITEM" ]; then
+            cp -a "$FIRST_ITEM"/. .
           else
             cp -a extracted/. .
           fi
@@ -33,5 +48,13 @@ jobs:
 
           git add -A
           git reset -- .github/workflows
-          git diff --cached --quiet || git commit -m "Extract game project version 3"
-          git push
+
+          if git diff --cached --quiet; then
+            echo "No project changes detected."
+          else
+            git commit -m "Extract game project version 4"
+            git push
+          fi
+
+      - name: Extraction completed
+        run: echo "Version 4 extraction completed successfully."
