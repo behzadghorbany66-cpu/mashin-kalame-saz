@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.JavascriptInterface;
+import android.app.AlertDialog;
 import android.speech.tts.TextToSpeech;
 import java.util.Locale;
 
@@ -42,6 +43,11 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public boolean isPersianVoiceReady() { return ttsReady; }
+        @JavascriptInterface public void exit() { runOnUiThread(() -> new AlertDialog.Builder(MainActivity.this).setMessage("از بازی خارج می‌شوید؟").setPositiveButton("خروج", (d,w) -> finish()).setNegativeButton("ادامه", null).show()); }
+    }
+
+    @Override public void onBackPressed() {
+        new AlertDialog.Builder(this).setMessage("می‌خواهی از بازی خارج شوی؟").setPositiveButton("خروج", (d,w) -> finish()).setNegativeButton("ادامه بازی", null).show();
     }
 
     @Override public void onDestroy() {
